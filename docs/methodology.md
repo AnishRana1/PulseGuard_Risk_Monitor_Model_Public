@@ -21,7 +21,7 @@ The deployed model uses 14 features covering returns, volatility, momentum, tren
 
 ## 3. Risk model
 
-The public demo trains a Random Forest. In the deployed dashboard, XGBoost and LightGBM each estimate the probability of a downside event. The default model averages those probabilities. A temporal convolutional network (TCN) appears in the experimental settings and older screenshots, but contributes no scores in the default configuration.
+The public demo trains a Random Forest. In the deployed dashboard, XGBoost and LightGBM each estimate the probability of a downside event. The default model averages those probabilities.
 
 The dashboard compares the resulting exposure strategy with buy-and-hold, a Z-score rule and Isolation Forest.
 

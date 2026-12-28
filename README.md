@@ -10,8 +10,6 @@
 
 The deployed model averages the downside-risk probabilities from **XGBoost and LightGBM** using 14 market features. The [public demo](src/model_pipeline.py) uses a smaller Random Forest on synthetic data to illustrate the workflow.
 
-The screenshots show saved dashboard examples. Some panels mention a temporal convolutional network (TCN). The current default configuration uses the two tree models alone.
-
 ![PulseGuard main dashboard on load](docs/screenshots/01-main-dashboard.png)
 
 ## Why this repository exists
