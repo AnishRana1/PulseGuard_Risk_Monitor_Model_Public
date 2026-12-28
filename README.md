@@ -8,7 +8,9 @@
 
 ## Main deployed dashboard
 
-The first screen below is the main dashboard state when PulseGuard is loaded with a selected ticker, timeframe and prediction mode. It shows the headline model diagnostics, cache status, risk summary metrics and the first dashboard tab used to inspect market crash-risk signals.
+The deployed model averages the downside-risk probabilities from **XGBoost and LightGBM** using 14 market features. The [public demo](src/model_pipeline.py) uses a smaller Random Forest on synthetic data to illustrate the workflow.
+
+The screenshots show saved dashboard examples. Some panels mention a temporal convolutional network (TCN). The current default configuration uses the two tree models alone.
 
 ![PulseGuard main dashboard on load](docs/screenshots/01-main-dashboard.png)
 
@@ -24,7 +26,7 @@ In other words:
 
 ## Method summary and reproducibility controls
 
-The deployed app includes an explanatory panel describing the data source, prediction task, ensemble model, validation mode, baselines, optimisation process and reproducibility design. This makes the public-facing dashboard self-contained for reviewers who want to understand what the model is doing before inspecting the code.
+The dashboard supports a chronological holdout and rolling evaluation. With optimised settings, it can display headline metrics from a saved search. These values can differ from a fresh run. See the [methodology](docs/methodology.md) for how to interpret them.
 
 ![PulseGuard method summary and reproducibility panel](docs/screenshots/08-method-summary-panel.png)
 

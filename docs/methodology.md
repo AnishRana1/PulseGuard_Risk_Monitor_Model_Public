@@ -17,11 +17,13 @@ The public version includes a compact set of representative features:
 - rolling volume anomaly;
 - moving-average gap and momentum regime.
 
-The private implementation contains a richer feature set and production checks.
+The deployed model uses 14 features covering returns, volatility, momentum, trend, drawdown, price range and volume anomalies.
 
 ## 3. Risk model
 
-The public implementation trains a small Random Forest pipeline to demonstrate the classification workflow. The private version contains fuller ensemble logic, additional baseline comparison and threshold calibration.
+The public demo trains a Random Forest. In the deployed dashboard, XGBoost and LightGBM each estimate the probability of a downside event. The default model averages those probabilities. A temporal convolutional network (TCN) appears in the experimental settings and older screenshots, but contributes no scores in the default configuration.
+
+The dashboard compares the resulting exposure strategy with buy-and-hold, a Z-score rule and Isolation Forest.
 
 ## 4. Risk overlay
 
@@ -29,4 +31,6 @@ The public overlay reduces exposure as forecast risk probability rises. The priv
 
 ## 5. Evaluation
 
-The dashboard focuses on classification metrics and portfolio-style evaluation. Key metrics include AUC-ROC, precision, recall, F2-score, buy-and-hold return, overlay return and max drawdown reduction.
+In holdout mode, the model starts scoring after the initial training period. Rolling mode refits the model periodically using past data. The full-period return includes the initial training period, when the strategy starts at its default exposure.
+
+The dashboard can show saved optimisation results for a selected ticker, timeframe and prediction mode. The search uses strategy returns to select settings and baseline thresholds, so these comparisons describe the search period. An independent evaluation requires a separate period with the settings fixed in advance.

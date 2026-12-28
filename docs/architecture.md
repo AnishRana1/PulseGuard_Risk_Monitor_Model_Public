@@ -20,9 +20,9 @@ flowchart LR
 |---|---|---|
 | App UI | Split into small readable pages | Full production UI and controls |
 | Data | Deterministic synthetic OHLCV-style demo | Real market data / frozen snapshots |
-| Features | Compact feature subset | Full engineered feature set |
-| Model | Lightweight Random Forest demo | Fuller ensemble and calibration flow |
+| Features | Compact feature subset | 14 market features |
+| Model | Random Forest | Mean of XGBoost and LightGBM probabilities |
+| Evaluation | Chronological holdout | Chronological holdout or rolling evaluation |
 | Optimisation | Detailed pseudocode | Coarse-to-fine executable optimiser |
 | Caching | Detailed pseudocode | Persistent model/result cache |
 | Results | No generated optimisation outputs | Full CSV/JSON result artefacts |
-```
